@@ -108,88 +108,123 @@ export const SERVICES: ServiceItem[] = [
   },
 ];
 
-export type GalleryCategory = 'All' | 'Construction' | 'Interiors' | 'Kitchens' | 'Wardrobes' | 'Ceilings';
+export type GalleryCategory = 'All' | 'Interiors' | 'Kitchens' | 'Wardrobes' | 'Ceilings';
 
 export const GALLERY_CATEGORIES: GalleryCategory[] = [
   'All',
-  'Construction',
   'Interiors',
   'Kitchens',
   'Wardrobes',
   'Ceilings',
 ];
 
-export interface WorkSlot {
+export interface ProjectWork {
   id: string;
-  slotNumber: string;
+  index: string;
+  title: string;
   category: Exclude<GalleryCategory, 'All'>;
-  aspect: 'landscape' | 'portrait' | 'square';
-  label: string;
-  ratioLabel: string;
+  aspect: 'landscape' | 'portrait';
+  image: string;
+  alt: string;
 }
 
-export const INITIAL_WORK_SLOTS: WorkSlot[] = [
+export const PROJECTS: ProjectWork[] = [
   {
-    id: 'slot-01',
-    slotNumber: '01',
+    id: 'work-01',
+    index: '01',
+    title: 'Living Room & Entertainment Unit',
     category: 'Interiors',
     aspect: 'landscape',
-    label: 'Project photo slot',
-    ratioLabel: '16:9 Wide',
+    image: '/assets/projects/living-room.png',
+    alt: 'Completed living room interior with recliner seating and custom backlit TV wall unit',
   },
   {
-    id: 'slot-02',
-    slotNumber: '02',
-    category: 'Kitchens',
-    aspect: 'square',
-    label: 'Project photo slot',
-    ratioLabel: '4:3 Standard',
-  },
-  {
-    id: 'slot-03',
-    slotNumber: '03',
-    category: 'Wardrobes',
-    aspect: 'square',
-    label: 'Project photo slot',
-    ratioLabel: '4:3 Standard',
-  },
-  {
-    id: 'slot-04',
-    slotNumber: '04',
+    id: 'work-02',
+    index: '02',
+    title: 'Marble Feature Wall & Coffered Ceiling',
     category: 'Ceilings',
-    aspect: 'landscape',
-    label: 'Project photo slot',
-    ratioLabel: '16:9 Wide',
+    aspect: 'portrait',
+    image: '/assets/projects/tv-wall-ceiling.png',
+    alt: 'Veined marble TV feature wall with diagonal brass inlays, dark fluted wood slats, and cove-lit coffered ceiling',
   },
   {
-    id: 'slot-05',
-    slotNumber: '05',
-    category: 'Construction',
-    aspect: 'square',
-    label: 'Project photo slot',
-    ratioLabel: '4:3 Standard',
+    id: 'work-03',
+    index: '03',
+    title: 'Modular Kitchen & Backlit Cabinets',
+    category: 'Kitchens',
+    aspect: 'portrait',
+    image: '/assets/projects/modular-kitchen.png',
+    alt: 'Modern teal and dark graphite modular kitchen with backlit glass upper cabinets and marble backsplash',
   },
   {
-    id: 'slot-06',
-    slotNumber: '06',
+    id: 'work-04',
+    index: '04',
+    title: 'Etched Glass Partition & Stone Foyer',
     category: 'Interiors',
-    aspect: 'square',
-    label: 'Project photo slot',
-    ratioLabel: '4:3 Standard',
+    aspect: 'landscape',
+    image: '/assets/projects/foyer-entryway.png',
+    alt: 'Entryway foyer featuring frosted floral etched glass partition, hanging pendant lamps, and lit sandstone wall',
+  },
+  {
+    id: 'work-05',
+    index: '05',
+    title: 'Walnut Sliding Wardrobe & Loft',
+    category: 'Wardrobes',
+    aspect: 'portrait',
+    image: '/assets/projects/walnut-wardrobe.png',
+    alt: 'Walnut wood-grain sliding wardrobe with white accent panels, overhead loft storage, and floating console',
+  },
+  {
+    id: 'work-06',
+    index: '06',
+    title: 'Glass Sliding Wardrobe with LED Shelving',
+    category: 'Wardrobes',
+    aspect: 'portrait',
+    image: '/assets/projects/glass-wardrobe.png',
+    alt: 'Color-blocked lacquered glass sliding wardrobe revealing warm LED-lit interior shelves and drawers',
   },
 ];
 
-export interface ReviewSlot {
+export interface GoogleReview {
   id: string;
-  slotNumber: string;
-  label: string;
+  author: string;
+  meta: string;
+  rating: number;
+  timeAgo: string;
+  headline?: string;
+  text: string;
+  avatarUrl?: string;
+  avatarInitial?: string;
+  avatarBg?: string;
+  photosStrip: string;
+  photosAlt: string;
 }
 
-export const REVIEW_SLOTS: ReviewSlot[] = [
-  { id: 'rev-01', slotNumber: '01', label: 'Google review screenshot slot' },
-  { id: 'rev-02', slotNumber: '02', label: 'Google review screenshot slot' },
-  { id: 'rev-03', slotNumber: '03', label: 'Google review screenshot slot' },
-  { id: 'rev-04', slotNumber: '04', label: 'Google review screenshot slot' },
+export const GOOGLE_REVIEWS: GoogleReview[] = [
+  {
+    id: 'review-kezia',
+    author: 'Kezia samuel',
+    meta: '2 reviews · 9 photos',
+    rating: 5,
+    timeAgo: '4 months ago',
+    text: 'Really impressed with Badrinath Realtors & Interior. They listened to our requirements and suggested suitable solutions within our budget. The overall experience was smooth and hassle-free. Highly recommended!',
+    avatarInitial: 'K',
+    avatarBg: '#c95224',
+    photosStrip: '/assets/reviews/kezia-photos.png',
+    photosAlt: 'Project photographs shared by Kezia samuel on Google Reviews',
+  },
+  {
+    id: 'review-wahid',
+    author: 'Wahid Bhai',
+    meta: '1 review · 10 photos',
+    rating: 5,
+    timeAgo: '4 months ago',
+    headline: 'Excellent Service & Quality',
+    text: 'I had a great experience with Badrinath Realtors & Interior. Their team is professional, friendly, and committed to delivering quality work. From property services to interior design, they provide excellent guidance and complete the work with great attention to detail Highly recommended for anyone looking for reliable real estate and interior solutions. Great quality, reasonable pricing, and excellent customer service!',
+    avatarUrl: '/assets/reviews/wahid-avatar.png',
+    photosStrip: '/assets/reviews/wahid-photos.png',
+    photosAlt: 'Project photographs shared by Wahid Bhai on Google Reviews',
+  },
 ];
 
 export const PROJECT_TYPES = [
